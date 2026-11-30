@@ -1,5 +1,6 @@
 
 let font; 
+let number = 0;
 
 function preload() {
 }
@@ -7,16 +8,22 @@ function preload() {
 function setup() {
 
 createCanvas(640, 640);
-background(56, 109, 243);
 textFont("Faster One");
-fill(255);
-textSize(100);
+fill(255, 106, 0);
+textSize(150);
 textAlign(CENTER, CENTER);
-text("hello", width/2, height/2);
+text(number, width/2, height/2);
 
 }
 
+function showNumber() {
+    number = number + 1;
+}
+
 function draw() {
+    background(56, 109, 243);
+    text(number, width/2, height/2);
+    showNumber();
 }
 
 function mousePressed() {
