@@ -1,5 +1,5 @@
 // ======= CHANGE CE CHIFFRE POUR TESTER (1 à 5) =======
-const ETAPE = 2;
+const ETAPE = 1;
 // 1 : image + main + pince
 // 2 : zones (visibles pour vérifier)
 // 3 : un son par zone, changement net
