@@ -12,5 +12,10 @@ La dernière heure j'ai pu expérimenter différentes idées de créations. L'id
 
 La vidéo pour ce cours était assez longue mais intéressante, j'ai fini par être bloquer avant d'avoir pu arriver à la fin du tuto. L'intégration de la main et de la camera etait trop cool je ne savais même pas qu'il était possible de faire cela. La détection de la main savoir qu'il est possible de faire cela, m'a permis d'imaginer beaucoup de projet qui pourrait se montrer vraiment très pertinant pour le design d'expérience interactive.
 
-# Cours du 30 Décembre 
+# Cours du 30 Novembre 
+
+
+# Cours du 7 Décembre
+
+
 
