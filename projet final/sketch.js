@@ -1,5 +1,7 @@
 // ======= CHANGE CE CHIFFRE POUR TESTER (1 à 5) =======
+
 //const ETAPE = 5;
+
 // 1 : image + main + pince
 // 2 : zones (visibles pour vérifier)
 // 3 : un son par zone, changement net
@@ -20,9 +22,10 @@ function setup() {
   createCanvas(800, 600);
   demarrerMain();
   loadImage("image.jpg", (img) => { image1 = img; },
-    () => console.log("image.jpg introuvable"));
-    creerSons(COLONNES * LIGNES, true);
-    //if (ETAPE >= 3) creerSons(COLONNES * LIGNES, ETAPE === 5);
+  () => console.log("image.jpg introuvable"));
+  creerSons(COLONNES * LIGNES, true);
+  //if (ETAPE >= 3) creerSons(COLONNES * LIGNES, ETAPE === 5);
+  
   //voirZones = ETAPE === 2 || ETAPE === 3;
 }
 
@@ -34,6 +37,7 @@ function draw() {
   if (voirZones) dessinerZones();
   jouerZones();
   //if (ETAPE >= 3) jouerZones();
+  dessinerSquelette();
   dessinerCurseur();
 
   if (!audioPret) message("Clique une fois pour activer le son");
@@ -63,12 +67,12 @@ function volumeZone(col, lig) {
 
 function jouerZones() {
   for (let lig = 0; lig < LIGNES; lig++) {
-    for (let col = 0; col < COLONNES; col++) {
-      const i = lig * COLONNES + col;
-      const v = pince && mainVisible ? volumeZone(col, lig) : 0;
-      reglerVolume(i, v, true);
-      //reglerVolume(i, v, ETAPE === 5);
-    }
+  for (let col = 0; col < COLONNES; col++) {
+  const i = lig * COLONNES + col;
+  const v = pince && mainVisible ? volumeZone(col, lig) : 0;
+  reglerVolume(i, v, true);
+  //reglerVolume(i, v, ETAPE === 5);
+  }
   }
 }
 
@@ -76,18 +80,18 @@ function dessinerZones() {
   const l = width / COLONNES;
   const h = height / LIGNES;
   for (let lig = 0; lig < LIGNES; lig++) {
-    for (let col = 0; col < COLONNES; col++) {
-      stroke(255);
-      noFill();
-      rect(col * l, lig * h, l, h);
-      noStroke();
-      fill(255);
-      textSize(20);
-      textAlign(LEFT, TOP);
-      const v = "  volume " + nf(volumeZone(col, lig), 1, 2);
-      //const v = ETAPE >= 3 ? "  volume " + nf(volumeZone(col, lig), 1, 2) : "";
-      text("Zone " + (lig * COLONNES + col + 1) + v, col * l + 10, lig * h + 10);
-    }
+  for (let col = 0; col < COLONNES; col++) {
+  stroke(255);
+  noFill();
+  rect(col * l, lig * h, l, h);
+  noStroke();
+  fill(255);
+  textSize(20);
+  textAlign(LEFT, TOP);
+  const v = "  volume " + nf(volumeZone(col, lig), 1, 2);
+  //const v = ETAPE >= 3 ? "  volume " + nf(volumeZone(col, lig), 1, 2) : "";
+  text("Zone " + (lig * COLONNES + col + 1) + v, col * l + 10, lig * h + 10);
+  }
   }
 }
 

@@ -14,8 +14,9 @@ La vidéo pour ce cours était assez longue mais intéressante, j'ai fini par ê
 
 # Cours du 30 Novembre 
 
+Pour ce cours nous avons appris a faire des boucles, tout en important une typographie venant de google font. Il y a eu des petit problème avec le codes mais nous avons tous résussi a le faire fonctionner, cela m'a vraiment ete très utile pour la reflexion de mon projet final de savoir que on peut integrer un delais et des boucles. La vidéo visualsier sur le design de friction a justement une friction chez moi, car la video etant ne glais j'ai eu de mal a integrer toutes les notions. En revanche les activités en groupe on permis de vraiment visualsier et prendre conscience de ce que signifiais la friction dans le desing pour nous. Toutes ses activitées mon donner matiere a reflechir pour le projte final et sur quel sujet je voulais me concentrer plus particulièrment. Le fais d'avoir egalemnt une listes des grnad thème qui peuvent etre aborder dna sle design de friction aide aussi enormement. 
 
 # Cours du 7 Décembre
 
-
+Nous avons pur reprendre le ours de la semaine passer afin de omprendre ou etait les bugues que nous avions rencontré 
 

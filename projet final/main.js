@@ -17,12 +17,12 @@ function demarrerMain() {
 }
 
 function lireMain() {
-  mainVisible = mains.length > 0;
+  mainVisible = mains.length > 0; 
   if (!mainVisible) {
-    pince = false;
-    return;
+  pince = false;
+  return;
   }
-  const m = mains[0];
+  const m = mains[0]; 
   const pouce = m.thumb_tip;
   const index = m.index_finger_tip;
 
@@ -37,4 +37,28 @@ function lireMain() {
   const ecart = dist(pouce.x, pouce.y, index.x, index.y) / taille;
   if (ecart < 0.35) pince = true;
   if (ecart > 0.55) pince = false;
+
+}
+
+function dessinerSquelette() {
+  if (!mainVisible) return;
+  const points = mains[0].keypoints;
+  const sx = width / 640;
+  const sy = height / 480;
+
+  // Les traits des doigts
+  stroke(255);
+  strokeWeight(3);
+  for (const [a, b] of handPose.getConnections()) {
+    line(points[a].x * sx, points[a].y * sy, points[b].x * sx, points[b].y * sy);
+  }
+
+  // Les points
+  noStroke();
+  fill(0, 255, 120);
+  for (const p of points) {
+    circle(p.x * sx, p.y * sy, 10);
+  }
+  strokeWeight(1);
+
 }
