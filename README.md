@@ -18,5 +18,7 @@ Pour ce cours nous avons appris a faire des boucles, tout en important une typog
 
 # Cours du 7 Décembre
 
-Nous avons pur reprendre le ours de la semaine passer afin de omprendre ou etait les bugues que nous avions rencontré 
+Nous avons pur reprendre le ours de la semaine passer afin de omprendre ou etait les bugues que nous avions rencontré et avoir une nouvelle approche pour que si on besoin de cette commnande elle puisse se realiser correctement. J'ai aussi pu dictuer de l'idee de mon projet fian voir comment il pouvait evoluer et dans quel mesure il pouvait etre realisable. La fais d'en avoir disctuer ma permis de comprenre que la meilleure technique etait de faire etapes par etapes pour savoi plus facilement ous e trouvait le problème dans le code. J'avoue que j'ai essayer de reprendre ua maximum les choses vu en cours mais j'ai qunad même ete aider par p5 et par claude qui ma aider a intergrer au bon endroit des morceau de code que je ne savais pas comment coder. 
+
+# Cours du 14 Décembre
 
