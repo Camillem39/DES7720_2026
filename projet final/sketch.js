@@ -25,8 +25,8 @@ function setup() {
 
   for (let s = 0; s < SAISONS.length; s++) {
     images[s] = loadImage(SAISONS[s] + ".jpg",
-      () => { chargees[s] = true; },
-      () => console.log("Image introuvable : " + SAISONS[s] + ".jpg"));
+    () => { chargees[s] = true; },
+    () => console.log("Image introuvable : " + SAISONS[s] + ".jpg"));
   }
 
   // Au départ, les 4 cases montrent le printemps (index 1)
@@ -61,8 +61,8 @@ function zoneDeLaMain() {
 function gererSejour() {
   // Pas de pince = pas de chrono (il repart de zéro au prochain pincement)
   if (!mainVisible || !pince) {
-    zoneActuelle = -1;
-    return;
+  zoneActuelle = -1;
+  return;
   }
   const z = zoneDeLaMain();
 
@@ -105,10 +105,10 @@ function dessinerMorceau(saison, col, lig, alpha) {
   const l = width / COLONNES;
   const h = height / LIGNES;
   if (!chargees[saison]) {
-    noStroke();
-    fill(60);
-    rect(col * l, lig * h, l, h);
-    return;
+  noStroke();
+  fill(60);
+  rect(col * l, lig * h, l, h);
+  return;
   }
   const img = images[saison];
   const sl = img.width / COLONNES;
@@ -140,7 +140,7 @@ function volumesSaisons() {
 function jouerSaisons() {
   const volumes = volumesSaisons();
   for (let s = 0; s < SAISONS.length; s++) {
-    reglerVolume(s, pince && mainVisible ? volumes[s] : 0);
+  reglerVolume(s, pince && mainVisible ? volumes[s] : 0);
   }
 }
 
@@ -149,20 +149,20 @@ function dessinerGrille() {
   const l = width / COLONNES;
   const h = height / LIGNES;
   for (let i = 0; i < zones.length; i++) {
-    const col = i % COLONNES;
-    const lig = floor(i / COLONNES);
-    noFill();
-    stroke(255);
-    rect(col * l, lig * h, l, h);
-    noStroke();
-    fill(255);
-    textSize(20);
-    textAlign(LEFT, TOP);
-    let txt = SAISONS[zones[i].saison];
-    if (i === zoneActuelle && !sejourEpuise) {
-      txt += "  " + nf((millis() - debutSejour) / 1000, 1, 1) + " s";
-    }
-    text(txt, col * l + 10, lig * h + 10);
+  const col = i % COLONNES;
+  const lig = floor(i / COLONNES);
+  noFill();
+  stroke(255);
+  rect(col * l, lig * h, l, h);
+  noStroke();
+  fill(255);
+  textSize(20);
+  textAlign(LEFT, TOP);
+  let txt = SAISONS[zones[i].saison];
+  if (i === zoneActuelle && !sejourEpuise) {
+  txt += "  " + nf((millis() - debutSejour) / 1000, 1, 1) + " s";
+  }
+  text(txt, col * l + 10, lig * h + 10);
   }
 }
 
