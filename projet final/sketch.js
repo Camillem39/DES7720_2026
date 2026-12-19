@@ -1,18 +1,19 @@
-// ======= CHANGE CE CHIFFRE POUR TESTER (1 à 5) =======
-
-//const ETAPE = 5;
-
-// 1 : image + main + pince
-// 2 : zones (visibles pour vérifier)
-// 3 : un son par zone, changement net
-// 4 : fondu progressif entre les zones (découpe cachée)
-// 5 : fondu avec tes propres fichiers son
-// ======================================================
-
+// ===================== RÉGLAGES =====================
 const COLONNES = 2;
 const LIGNES = 2;
-let image1 = null;
-let voirZones = false; // touche D pour afficher / cacher
+const SAISONS = ["hiver", "printemps", "ete", "automne"]; // 1, 2, 3, 4
+const DUREE_SEJOUR = 3000; // ms à rester sur une case pour changer de saison
+const DUREE_FONDU = 1500;  // ms pour que le nouveau morceau d'image apparaisse
+// ====================================================
+
+let images = [];
+let chargees = [false, false, false, false];
+let zones = [];             // une par case : saison affichée
+let prochaineSaison = 2;    // la première case changée prend l'été (index 2)
+let zoneActuelle = -1;
+let debutSejour = 0;
+let sejourEpuise = false;
+let voirZones = false;      // touche D pour afficher / cacher
 
 function preload() {
   chargerModele();
@@ -21,77 +22,147 @@ function preload() {
 function setup() {
   createCanvas(800, 600);
   demarrerMain();
-  loadImage("image.jpg", (img) => { image1 = img; },
-  () => console.log("image.jpg introuvable"));
-  creerSons(COLONNES * LIGNES, true);
-  //if (ETAPE >= 3) creerSons(COLONNES * LIGNES, ETAPE === 5);
-  
-  //voirZones = ETAPE === 2 || ETAPE === 3;
+
+  for (let s = 0; s < SAISONS.length; s++) {
+    images[s] = loadImage(SAISONS[s] + ".jpg",
+      () => { chargees[s] = true; },
+      () => console.log("Image introuvable : " + SAISONS[s] + ".jpg"));
+  }
+
+  // Au départ, les 4 cases montrent le printemps (index 1)
+  for (let i = 0; i < COLONNES * LIGNES; i++) {
+    zones[i] = { saison: 1, precedente: 1, debutFondu: -DUREE_FONDU };
+  }
+  creerSons();
 }
 
 function draw() {
-  if (image1) image(image1, 0, 0, width, height);
-  else background(60);
-
+  background(20);
   lireMain();
-  if (voirZones) dessinerZones();
-  jouerZones();
-  //if (ETAPE >= 3) jouerZones();
+  gererSejour();
+  dessinerImages();
+  jouerSaisons();
+
+  if (voirZones) dessinerGrille();
   dessinerSquelette();
   dessinerCurseur();
 
   if (!audioPret) message("Clique une fois pour activer le son");
-  //if (ETAPE >= 3 && !audioPret) message("Clique une fois pour activer le son");
   else if (!mainVisible) message("Montre ta main à la caméra");
 }
 
-// Volume de la zone (col, lig) selon la position de la main
-function volumeZone(col, lig) {
+// ---------- Quelle case ? Depuis combien de temps ? ----------
+function zoneDeLaMain() {
+  const col = constrain(floor(doigtX / (width / COLONNES)), 0, COLONNES - 1);
+  const lig = constrain(floor(doigtY / (height / LIGNES)), 0, LIGNES - 1);
+  return lig * COLONNES + col;
+}
+
+function gererSejour() {
+  // Pas de pince = pas de chrono (il repart de zéro au prochain pincement)
+  if (!mainVisible || !pince) {
+    zoneActuelle = -1;
+    return;
+  }
+  const z = zoneDeLaMain();
+
+  // Changement de case : le chrono repart de zéro
+  if (z !== zoneActuelle) {
+    zoneActuelle = z;
+    debutSejour = millis();
+    sejourEpuise = false;
+    return;
+  }
+
+  // 5 secondes sur la même case : la saison suivante apparaît
+  if (!sejourEpuise && millis() - debutSejour >= DUREE_SEJOUR) {
+    const zone = zones[z];
+    while (prochaineSaison === zone.saison) {
+      prochaineSaison = (prochaineSaison + 1) % SAISONS.length;
+    }
+    zone.precedente = zone.saison;
+    zone.saison = prochaineSaison;
+    zone.debutFondu = millis();
+    prochaineSaison = (prochaineSaison + 1) % SAISONS.length;
+    sejourEpuise = true; // il faut quitter la case pour relancer un chrono
+  }
+}
+
+// ---------- Images ----------
+function dessinerImages() {
+  for (let i = 0; i < zones.length; i++) {
+    const col = i % COLONNES;
+    const lig = floor(i / COLONNES);
+    const zone = zones[i];
+    const t = constrain((millis() - zone.debutFondu) / DUREE_FONDU, 0, 1);
+    dessinerMorceau(zone.precedente, col, lig, 255);
+    dessinerMorceau(zone.saison, col, lig, t * 255);
+  }
+}
+
+// Affiche le morceau (col, lig) de l'image d'une saison
+function dessinerMorceau(saison, col, lig, alpha) {
   const l = width / COLONNES;
   const h = height / LIGNES;
+  if (!chargees[saison]) {
+    noStroke();
+    fill(60);
+    rect(col * l, lig * h, l, h);
+    return;
+  }
+  const img = images[saison];
+  const sl = img.width / COLONNES;
+  const sh = img.height / LIGNES;
+  tint(255, alpha);
+  image(img, col * l, lig * h, l, h, col * sl, lig * sh, sl, sh);
+  noTint();
+}
 
-  //if (ETAPE === 3) {
-  // const dedans = floor(doigtX / l) === col && floor(doigtY / h) === lig;
-  //return dedans ? 1 : 0;
-  //}
-
-  // Au bord de l'image, on reste à plein volume
+// ---------- Sons ----------
+// Volume de chaque saison : la somme des cases (pondérées par la distance) où elle apparaît
+function volumesSaisons() {
+  const l = width / COLONNES;
+  const h = height / LIGNES;
   const x = constrain(doigtX, l / 2, width - l / 2);
   const y = constrain(doigtY, h / 2, height - h / 2);
+  const poids = [0, 0, 0, 0];
 
-  // 1 au centre de la zone, 0 au centre de la zone voisine
-  const px = max(0, 1 - abs(x - (col + 0.5) * l) / l);
-  const py = max(0, 1 - abs(y - (lig + 0.5) * h) / h);
-  return sqrt(px * py); // la racine évite un "creux" au milieu du fondu
+  for (let i = 0; i < zones.length; i++) {
+    const col = i % COLONNES;
+    const lig = floor(i / COLONNES);
+    const px = max(0, 1 - abs(x - (col + 0.5) * l) / l);
+    const py = max(0, 1 - abs(y - (lig + 0.5) * h) / h);
+    poids[zones[i].saison] += px * py;
+  }
+  return poids.map(sqrt); // la racine garde un volume agréable pendant le fondu
 }
 
-function jouerZones() {
-  for (let lig = 0; lig < LIGNES; lig++) {
-  for (let col = 0; col < COLONNES; col++) {
-  const i = lig * COLONNES + col;
-  const v = pince && mainVisible ? volumeZone(col, lig) : 0;
-  reglerVolume(i, v, true);
-  //reglerVolume(i, v, ETAPE === 5);
-  }
+function jouerSaisons() {
+  const volumes = volumesSaisons();
+  for (let s = 0; s < SAISONS.length; s++) {
+    reglerVolume(s, pince && mainVisible ? volumes[s] : 0);
   }
 }
 
-function dessinerZones() {
+// ---------- Aide au test (touche D) ----------
+function dessinerGrille() {
   const l = width / COLONNES;
   const h = height / LIGNES;
-  for (let lig = 0; lig < LIGNES; lig++) {
-  for (let col = 0; col < COLONNES; col++) {
-  stroke(255);
-  noFill();
-  rect(col * l, lig * h, l, h);
-  noStroke();
-  fill(255);
-  textSize(20);
-  textAlign(LEFT, TOP);
-  const v = "  volume " + nf(volumeZone(col, lig), 1, 2);
-  //const v = ETAPE >= 3 ? "  volume " + nf(volumeZone(col, lig), 1, 2) : "";
-  text("Zone " + (lig * COLONNES + col + 1) + v, col * l + 10, lig * h + 10);
-  }
+  for (let i = 0; i < zones.length; i++) {
+    const col = i % COLONNES;
+    const lig = floor(i / COLONNES);
+    noFill();
+    stroke(255);
+    rect(col * l, lig * h, l, h);
+    noStroke();
+    fill(255);
+    textSize(20);
+    textAlign(LEFT, TOP);
+    let txt = SAISONS[zones[i].saison];
+    if (i === zoneActuelle && !sejourEpuise) {
+      txt += "  " + nf((millis() - debutSejour) / 1000, 1, 1) + " s";
+    }
+    text(txt, col * l + 10, lig * h + 10);
   }
 }
 
@@ -113,8 +184,7 @@ function message(txt) {
 }
 
 function mousePressed() {
-  activerAudio(true);
-  //if (ETAPE >= 3) activerAudio(ETAPE === 5);
+  activerAudio();
 }
 
 function keyPressed() {
