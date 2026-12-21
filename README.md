@@ -27,19 +27,19 @@ lien de mon tout mes dossiers :
 
 [Lien du Dispositif](http://127.0.0.1:5500/projet%20final/)
 
-![étapes 1](/DES7720_2026/image/étapes1.jpg)
+![étape 1](/DES7720_2026/image/étape1.jpg)
 
 *Étape 1: Une personne se trouve devant la caméra.*
 
-![étapes 2](/DES7720_2026/image/étapes2.jpg)
+![étape 2](/DES7720_2026/image/étape2.jpg)
 
 *Étape 2: La personne bouge sa main et déclanche le dispositif, puis la personne pince la main. Au bout de 5 secondes l'image se change et une nouvelle musique joue.*
 
-![étapes 3](/DES7720_2026/image/étapes3.jpg)
+![étape 3](/DES7720_2026/image/étape3.jpg)
 
 *Étape 3: La personne pince la main dans un autre endroit de l'iamge et au bout de 5 secondes l'image change encore et une nouvelle musique joue en plus des deux autres.*
 
-![étapes 4](/DES7720_2026/image/étapes4.jpg)
+![étape 4](/DES7720_2026/image/étape4.jpg)
 
 *Étape 4: La personne pince encore sa main dans un autre endroit de l'iamge et au bout de 5 secondes l'image change encore et une nouvelle musique joue en plus des trois autres, et ainsi de suite.*
 
