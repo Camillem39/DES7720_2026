@@ -23,8 +23,8 @@ J'ai présenté mon idée de projet et, grâce aux commentaires de tous mes cama
 
 # Voici le rendu final : 
 
-![étape 1](DES7720_2026/1.jpg)
+![étape 1](Users/camillemoulette/Documents/CANADA/UQÁM/Atelierdesignexpéinterac1/CoursJunior/DES7720_2026/image/1.jpg)
 
-![étape 2](DES7720_2026/2.jpg)
+![étape 2](Users/camillemoulette/Documents/CANADA/UQÁM/Atelierdesignexpéinterac1/CoursJunior/DES7720_2026/image/2.jpg)
 
-![étape 3](DES7720_2026/3.jpg)
+![étape 3](Users/camillemoulette/Documents/CANADA/UQÁM/Atelierdesignexpéinterac1/CoursJunior/DES7720_2026/image/3.jpg)
