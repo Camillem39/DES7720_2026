@@ -20,6 +20,8 @@ Nous avons pu reprendre le cours de la semaine passée afin de comprendre où é
 # Cours du 14 Décembre
 
 J'ai présenté mon idée de projet et, grâce aux commentaires de tous mes camarades, j'ai pu l'améliorer afin que la création finale soit la plus complète possible. Je vais donc modifier mon code pour rendre l'expérience meilleure : les images bougeront et changeront en fonction du temps passé sur chaque section, et la musique changera également, ce qui permettra de ne jamais entendre la même musique, etc.
+lien de mon tout mes dossiers :
+![lien de mes essaies](http://127.0.0.1:5500)
 
 # Voici le rendu final : 
 
@@ -43,6 +45,6 @@ Le but est de pouvoir découvrir des musiques différentes tout en essayant de r
 
 # Les croquis du projets et le lien : 
 
-![lien du dispositif](http://127.0.0.1:3000/projet%20final/index.html?vscode-livepreview=true)
+![lien du dispositif](http://127.0.0.1:5500/projet%20final/)
 
 ![croqui 1](/DES7720_2026/image/croquis1.jpeg)
