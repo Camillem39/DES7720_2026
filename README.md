@@ -23,11 +23,11 @@ J'ai présenté mon idée de projet et, grâce aux commentaires de tous mes cama
 
 # Voici le rendu final : 
 
-! {étape 1}
+![étape 1]
 (DES7720_2026/1.jpg)
 
-! {étape 2}
+![étape 2]
 (DES7720_2026/2.jpg)
 
-! {étapes 3}
+![étape 3]
 (DES7720_2026/3.jpg)
