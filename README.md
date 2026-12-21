@@ -23,7 +23,9 @@ J'ai présenté mon idée de projet et, grâce aux commentaires de tous mes cama
 lien de mon tout mes dossiers :
 [Lien de mes essaies](http://127.0.0.1:5500)
 
-# Voici le rendu final : 
+# Voici le rendu final et le lien : 
+
+[Lien du Dispositif](http://127.0.0.1:5500/projet%20final/)
 
 ![étapes 1](/DES7720_2026/image/étapes1.jpg)
 
@@ -43,8 +45,6 @@ lien de mon tout mes dossiers :
 
 Le but est de pouvoir découvrir des musiques différentes tout en essayant de reréer une image d'une des 4 saisons.
 
-# Les croquis du projets et le lien : 
-
-[Lien du Dispositif](http://127.0.0.1:5500/projet%20final/)
+# Les croquis du projets :
 
 ![croqui 1](/DES7720_2026/image/croquis1.jpeg)
