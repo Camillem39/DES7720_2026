@@ -25,8 +25,18 @@ J'ai présenté mon idée de projet et, grâce aux commentaires de tous mes cama
 
 ![étapes 1](/DES7720_2026/image/étapes1.jpg)
 
+*Étape 1: Une personne se trouve devant la caméra*
+
 ![étapes 2](/DES7720_2026/image/étapes2.jpg)
+
+*Étape 2: La personne bouge sa main et déclanche le dispositif, puis la personne pince la main. Au bout de 5 secondes l'image se change et une nouvelle musique joue*
 
 ![étapes 3](/DES7720_2026/image/étapes3.jpg)
 
+*Étape 3: La personne pince la main dans un autre endroit de l'iamge et au bout de 5 secondes l'image change encore et une nouvelle musique joue en plus des deux autres*
+
 ![étapes 4](/DES7720_2026/image/étapes4.jpg)
+
+*Étape 4: La personne pince encore sa main dans un autre endroit de l'iamge et au bout de 5 secondes l'image change encore et une nouvelle musique joue en plus des trois autres, et ainsi de suite*
+
+Le but est de pouvoir découvrir des musiques différentes tout en essayant de reréer une image d'une des 4 saisons.
